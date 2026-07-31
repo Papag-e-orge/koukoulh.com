@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Έργα | Κουκουλης</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .projects-nav {
+      background: var(--panel);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .projects-nav a {
+      padding: 0.5rem 1rem;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .projects-nav a.active {
+      border-color: var(--accent);
+      background: rgba(255,204,0,0.1);
+      color: var(--accent);
+    }
+
+    .projects-nav a:hover:not(.active) {
+      border-color: var(--muted);
+      color: var(--accent-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .home-btn {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.65);
+      box-shadow: none;
+    }
+
+    .home-btn:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-form {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 16px 40px rgba(17, 30, 44, 0.05);
+    }
+
+    .project-form h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--muted);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .file-input-label {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #000;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .file-input-label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,204,0,0.3);
+    }
+
+    .file-input-wrapper input[type="file"] {
+      display: none;
+    }
+
+    .file-list {
+      margin-top: 1rem;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--muted);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .file-item button {
+      background: #d9534f;
+      color: white;
+      border: none;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+    }
+
+    .file-item button:hover {
+      background: #ac2925;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 35px rgba(255,204,0,0.25);
+    }
+
+    .projects-container {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--panel);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(17, 30, 44, 0.05);
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(255,204,0,0.15);
+    }
+
+    .project-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255,204,0,0.2);
+    }
+
+    .project-header h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-meta span {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .project-description {
+      margin-top: 1rem;
+      color: var(--text);
+    }
+
+    .project-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 1.5rem;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .media-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      aspect-ratio: 1;
+      background: #000;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-delete {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(217, 83, 79, 0.9);
+      color: white;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .media-item:hover .media-delete {
+      opacity: 1;
+    }
+
+    .media-video-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .project-footer {
+      padding: 1rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .project-footer button {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--muted);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .project-footer button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-footer button.delete {
+      border-color: #d9534f;
+      color: #d9534f;
+    }
+
+    .project-footer button.delete:hover {
+      background: rgba(217, 83, 79, 0.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .no-media {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .project-form {
+        padding: 1.5rem;
+      }
+
+      .project-media {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+
+      .project-footer {
+        flex-direction: column;
+      }
+
+      .project-footer button {
+        width: 100%;
+      }
+
+      .projects-nav {
+        flex-direction: column;
+      }
+
+      .projects-nav a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    .login-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .login-box {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(255, 204, 0, 0.2);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      color: var(--accent);
+      margin: 0 0 1rem 0;
+    }
+
+    .login-box p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--muted);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-family: inherit;
+    }
+
+    .login-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    }
+
+    .login-box .submit-btn {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .error-msg {
+      color: #d9534f;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 2px solid var(--muted);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: none;
+    }
+
+    .logout-btn:hover {
+      border-color: #d9534f;
+      color: #d9534f;
+    }
+
+    .logout-btn.show {
+      display: block;
+    }
+
+    .login-section {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 16px 40px rgba(17, 30, 44, 0.05);
+      text-align: center;
+    }
+
+    .login-prompt {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .login-prompt h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .login-prompt p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .login-prompt .button {
+      min-width: 200px;
+    }
+
+    .login-section.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" style="min-height: 50vh; padding: 2rem 1.5rem;">
+    <button class="logout-btn" id="logout-btn">Αποσύνδεση</button>
+    <div class="hero-content">
+      <p class="eyebrow">Η δουλειά μας</p>
+      <h1>Τα Έργα μας</h1>
+      <p>Δείτε τα ολοκληρωμένα έργα σοβατίσματος και θερμομόνωσης που έχουμε πραγματοποιήσει για τους πελάτες μας.</p>
+      <div class="hero-actions">
+        <a class="button home-btn" href="index.html">Home</a>
+        <button id="show-new-project-btn" class="button">Προσθέστε Νέο Έργο</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Modal -->
+    <div id="login-modal" class="login-modal" style="display: none;">
+      <div class="login-box">
+        <h2>Σύνδεση Διαχειριστή</h2>
+        <p>Εισάγετε τον κωδικό πρόσβασης για να επεξεργαστείτε τα έργα</p>
+        <input type="password" id="password-input" placeholder="Κωδικός πρόσβασης" />
+        <button id="login-btn" class="submit-btn">Σύνδεση</button>
+        <p id="error-msg" class="error-msg"></p>
+      </div>
+    </div>
+
+    <!-- Login Section (shown when not authenticated) -->
+    <section id="login-section" class="login-section">
+      <div class="login-prompt">
+        <h2>Προσθέστε Νέο Έργο</h2>
+        <p>Συνδεθείτε με τον κωδικό πρόσβασης για να διαχειριστείτε τα έργα σας</p>
+        <button id="show-login-btn" class="button primary">Σύνδεση</button>
+      </div>
+    </section>
+
+    <!-- New Project Form -->
+    <section class="project-form" id="new-project" style="display: none;">
+      <h2>Δημιουργήστε Νέο Έργο</h2>
+      <form id="project-form">
+        <div class="form-group">
+          <label for="project-name">Όνομα Έργου *</label>
+          <input type="text" id="project-name" name="projectName" required placeholder="π.χ. Σοβάτισμα Κατοικίας στο Ηράκλειο" />
+        </div>
+
+        <div class="form-group">
+          <label for="project-description">Περιγραφή</label>
+          <textarea id="project-description" name="projectDescription" placeholder="Περιγράψτε τα λεπτομέρειες του έργου..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="project-category">Κατηγορία</label>
+          <select id="project-category" name="projectCategory">
+            <option value="Σοβάτισμα">Σοβάτισμα</option>
+            <option value="Θερμομόνωση">Θερμομόνωση</option>
+            <option value="Ακουστικές Λύσεις">Ακουστικές Λύσεις</option>
+            <option value="Πυράντοχες Λύσεις">Πυράντοχες Λύσεις</option>
+            <option value="Ανακαίνιση">Ανακαίνιση</option>
+            <option value="Άλλα">Άλλα</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Φωτογραφίες & Βίντεο</label>
+          <div class="file-input-wrapper">
+            <label for="media-input" class="file-input-label">Επιλέξτε Αρχεία</label>
+            <input type="file" id="media-input" name="media" multiple accept="image/*,video/*" />
+          </div>
+          <div class="file-list" id="file-list"></div>
+        </div>
+
+        <button type="submit" class="submit-btn">Δημιουργήστε Έργο</button>
+      </form>
+    </section>
+
+    <!-- Filter Navigation -->
+    <div id="filter-nav" class="projects-nav">
+      <a href="#" data-category="all" class="active">Όλα τα Έργα</a>
+    </div>
+
+    <!-- Projects Display -->
+    <section class="projects-container" id="projects-container">
+      <div class="empty-state">
+        <h3>Δεν υπάρχουν ακόμη έργα</h3>
+        <p>Δημιουργήστε το πρώτο σας έργο παραπάνω για να ξεκινήσετε!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div>
+      <h2>Έχετε οποιαδήποτε ερώτηση;</h2>
+      <p>Επικοινωνήστε μαζί μας σήμερα για δωρεάν συμβουλευτική και λεπτομερή εκτίμηση.</p>
+    </div>
+    <div class="contact-details">
+      <p><strong>Ηλ. Ταχυδρομείο:</strong> skoukoulis89@gmail.com</p>
+      <p><strong>Τηλέφωνο:</strong> +30 6947218948</p>
+      <p><strong>Τοποθεσία:</strong> Ηράκλειο Κρήτης - Εξυπηρετούμε τοπικά και περιφερειακά έργα</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://mjbzowluxibekmaxbgdy.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_EX6pV0-V-km75L3zlRyHLA_8TQB1Xp6';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const ADMIN_PASSWORD = '011223';
+
+    class AuthManager {
+      constructor() {
+        this.isAuthenticated = this.checkAuth();
+        this.init();
+      }
+
+      init() {
+        const loginModal = document.getElementById('login-modal');
+        const logoutBtn = document.getElementById('logout-btn');
+        const passwordInput = document.getElementById('password-input');
+        const loginBtn = document.getElementById('login-btn');
+        const showLoginBtn = document.getElementById('show-login-btn');
+        const loginSection = document.getElementById('login-section');
+        const newProjectForm = document.getElementById('new-project');
+
+        if (this.isAuthenticated) {
+          loginSection.classList.add('hidden');
+          newProjectForm.style.display = 'block';
+          logoutBtn.classList.add('show');
+        } else {
+          loginSection.classList.remove('hidden');
+          newProjectForm.style.display = 'none';
+          logoutBtn.classList.remove('show');
+        }
+
+        showLoginBtn.addEventListener('click', () => {
+          loginModal.style.display = 'flex';
+          passwordInput.focus();
+        });
+
+        loginBtn.addEventListener('click', () => this.handleLogin(passwordInput.value, loginModal, loginSection, newProjectForm));
+        passwordInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') this.handleLogin(passwordInput.value, loginModal, loginSection, newProjectForm);
+        });
+
+        logoutBtn.addEventListener('click', () => this.logout(loginModal, loginSection, newProjectForm, logoutBtn));
+
+        document.getElementById('show-new-project-btn').addEventListener('click', () => {
+          if (this.isAuthenticated) {
+            newProjectForm.style.display = 'block';
+            document.getElementById('new-project').scrollIntoView({ behavior: 'smooth' });
+          } else {
+            loginModal.style.display = 'flex';
+            document.getElementById('password-input').focus();
+          }
+        });
+
+        loginModal.addEventListener('click', (e) => {
+          if (e.target === loginModal) {
+            loginModal.style.display = 'none';
+          }
+        });
+      }
+
+      handleLogin(password, loginModal, loginSection, newProjectForm) {
+        const errorMsg = document.getElementById('error-msg');
+
+        if (password === ADMIN_PASSWORD) {
+          this.isAuthenticated = true;
+          localStorage.setItem('koukoulis-auth', 'true');
+          loginModal.style.display = 'none';
+          loginSection.classList.add('hidden');
+          newProjectForm.style.display = 'block';
+          document.getElementById('logout-btn').classList.add('show');
+          errorMsg.textContent = '';
+          document.getElementById('password-input').value = '';
+        } else {
+          errorMsg.textContent = 'Λάθος κωδικός πρόσβασης';
+          document.getElementById('password-input').value = '';
+        }
+      }
+
+      logout(loginModal, loginSection, newProjectForm, logoutBtn) {
+        this.isAuthenticated = false;
+        localStorage.removeItem('koukoulis-auth');
+        loginModal.style.display = 'none';
+        loginSection.classList.remove('hidden');
+        newProjectForm.style.display = 'none';
+        logoutBtn.classList.remove('show');
+        document.getElementById('password-input').value = '';
+        document.getElementById('error-msg').textContent = '';
+      }
+
+      checkAuth() {
+        return localStorage.getItem('koukoulis-auth') === 'true';
+      }
+    }
+
+    class ProjectManager {
+      constructor() {
+        this.projects = [];
+        this.selectedFiles = [];
+        this.currentFilter = 'all';
+        this.init();
+      }
+
+      async init() {
+        this.setupEventListeners();
+        await this.loadProjects();
+        this.renderProjects();
+        this.updateFilterNav();
+      }
+
+      setupEventListeners() {
+        const form = document.getElementById('project-form');
+        const mediaInput = document.getElementById('media-input');
+
+        form.addEventListener('submit', (e) => this.handleFormSubmit(e));
+        mediaInput.addEventListener('change', (e) => this.handleFileSelection(e));
+
+        document.addEventListener('click', (e) => {
+          if (e.target.dataset.category) {
+            e.preventDefault();
+            document.querySelectorAll('#filter-nav a').forEach((a) => a.classList.remove('active'));
+            e.target.classList.add('active');
+            this.currentFilter = e.target.dataset.category;
+            this.renderProjects();
+          }
+        });
+      }
+
+      handleFileSelection(e) {
+        const newFiles = Array.from(e.target.files);
+
+        const existing = new Map(this.selectedFiles.map((file) => [`${file.name}-${file.size}-${file.lastModified}`, file]));
+        newFiles.forEach((file) => {
+          const key = `${file.name}-${file.size}-${file.lastModified}`;
+          if (!existing.has(key)) {
+            existing.set(key, file);
+          }
+        });
+
+        this.selectedFiles = Array.from(existing.values());
+        this.renderFileList();
+      }
+
+      renderFileList() {
+        const fileList = document.getElementById('file-list');
+        fileList.innerHTML = this.selectedFiles
+          .map((file, index) => `
+            <div class="file-item">
+              <span>${file.name}</span>
+              <button type="button" data-index="${index}">Αφαίρεση</button>
+            </div>
+          `)
+          .join('');
+
+        fileList.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const index = parseInt(e.target.dataset.index);
+            this.selectedFiles.splice(index, 1);
+            this.renderFileList();
+          });
+        });
+      }
+
+      async loadProjects() {
+        const { data, error } = await supabase
+          .from('projects')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error(error);
+          this.projects = [];
+          return;
+        }
+
+        this.projects = data || [];
+      }
+
+      fileToDataURL(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async handleFormSubmit(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('project-name').value.trim();
+        const description = document.getElementById('project-description').value.trim();
+        const category = document.getElementById('project-category').value;
+
+        if (!name) {
+          alert('Παρακαλώ εισάγετε όνομα έργου');
+          return;
+        }
+
+        if (this.selectedFiles.length === 0) {
+          alert('Παρακαλώ επιλέξτε τουλάχιστον μία φωτογραφία ή βίντεο');
+          return;
+        }
+
+        try {
+          const mediaData = await Promise.all(this.selectedFiles.map((file) => this.fileToDataURL(file)));
+
+          const { error } = await supabase.from('projects').insert([
+            {
+              name,
+              description,
+              category,
+              media: mediaData.map((data, index) => ({
+                data,
+                name: this.selectedFiles[index].name,
+                type: this.selectedFiles[index].type,
+              })),
+            },
+          ]);
+
+          if (error) {
+            throw error;
+          }
+
+          await this.loadProjects();
+          this.renderProjects();
+          this.updateFilterNav();
+
+          document.getElementById('project-form').reset();
+          this.selectedFiles = [];
+          this.renderFileList();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+          console.error(error);
+          alert('Δεν μπόρεσε να αποθηκευτεί το έργο στο Supabase.');
+        }
+      }
+
+      renderProjects() {
+        const container = document.getElementById('projects-container');
+
+        let filtered = this.projects;
+        if (this.currentFilter !== 'all') {
+          filtered = this.projects.filter((p) => p.category === this.currentFilter);
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state"><h3>Δεν υπάρχουν έργα σε αυτή την κατηγορία</h3><p>Δημιουργήστε ένα νέο έργο για να το δείτε εδώ.</p></div>';
+          return;
+        }
+
+        container.innerHTML = filtered
+          .slice()
+          .reverse()
+          .map((project) => {
+            const createdDate = project.created_at ? new Date(project.created_at).toLocaleDateString('el-GR') : '';
+            return `
+              <div class="project-card">
+                <div class="project-header">
+                  <h3>${project.name}</h3>
+                  <div class="project-meta">
+                    <span>📁 ${project.category}</span>
+                    <span>📅 ${createdDate}</span>
+                  </div>
+                  ${project.description ? `<div class="project-description">${project.description}</div>` : ''}
+                </div>
+                ${project.media && project.media.length > 0 ? `
+                  <div class="project-media" data-project-id="${project.id}">
+                    ${project.media.map((m, idx) => `
+                      <div class="media-item">
+                        ${m.type && m.type.startsWith('image/')
+                          ? `<img src="${m.data}" alt="${m.name}" />`
+                          : `
+                            <video src="${m.data}"></video>
+                            <div class="media-video-icon">▶</div>
+                          `}
+                        <button class="media-delete" data-index="${idx}" title="Διαγραφή">✕</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : '<div class="no-media">Δεν υπάρχουν πολυμέσα</div>'}
+                <div class="project-footer">
+                  <button class="delete" data-project-id="${project.id}">Διαγραφή Έργου</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        if (localStorage.getItem('koukoulis-auth') === 'true') {
+          container.querySelectorAll('.media-delete').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const projectId = parseInt(btn.closest('.project-media').dataset.projectId);
+              const mediaIndex = parseInt(btn.dataset.index);
+              this.deleteMedia(projectId, mediaIndex);
+            });
+          });
+
+          container.querySelectorAll('.delete').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const projectId = parseInt(btn.dataset.projectId);
+              if (confirm('Είστε σίγουροι ότι θέλετε να διαγράψετε αυτό το έργο;')) {
+                this.deleteProject(projectId);
+              }
+            });
+          });
+        } else {
+          container.querySelectorAll('.media-delete, .delete').forEach((btn) => {
+            btn.style.display = 'none';
+          });
+        }
+      }
+
+      async deleteMedia(projectId, mediaIndex) {
+        const project = this.projects.find((p) => p.id === projectId);
+        if (!project) {
+          return;
+        }
+
+        const updatedMedia = [...(project.media || [])];
+        updatedMedia.splice(mediaIndex, 1);
+
+        const { error } = await supabase
+          .from('projects')
+          .update({ media: updatedMedia })
+          .eq('id', projectId);
+
+        if (error) {
+          console.error(error);
+          alert('Δεν μπόρεσε να διαγραφεί το πολυμέσο.');
+          return;
+        }
+
+        await this.loadProjects();
+        this.renderProjects();
+      }
+
+      async deleteProject(projectId) {
+        const { error } = await supabase
+          .from('projects')
+          .delete()
+          .eq('id', projectId);
+
+        if (error) {
+          console.error(error);
+          alert('Δεν μπόρεσε να διαγραφεί το έργο.');
+          return;
+        }
+
+        await this.loadProjects();
+        this.renderProjects();
+        this.updateFilterNav();
+      }
+
+      updateFilterNav() {
+        const categories = [...new Set(this.projects.map((p) => p.category).filter(Boolean))];
+        const filterNav = document.getElementById('filter-nav');
+
+        filterNav.innerHTML = '<a href="#" data-category="all" class="active">Όλα τα Έργα</a>';
+
+        categories.forEach((category) => {
+          const link = document.createElement('a');
+          link.href = '#';
+          link.dataset.category = category;
+          link.textContent = category;
+          filterNav.appendChild(link);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        new AuthManager();
+        new ProjectManager();
+      });
+    } else {
+      new AuthManager();
+      new ProjectManager();
+    }
+  </script>
+</body>
+</html>
